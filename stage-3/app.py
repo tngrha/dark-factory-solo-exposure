@@ -643,7 +643,7 @@ def via_map(packages):
                     stack.append(pre)
         if t in tops:
             seen.add(t)
-        result[t] = [pkg_of(k)[1] for k in order if k in seen]
+        result[t] = [pkg_of(k)[1] for k in order if k in seen and k in tops]
     return result
 
 
@@ -830,7 +830,7 @@ def upgrade_closes(e, ups):
     return not any(version_in_range(eco, pv, r) for r in adv["ranges"])
 
 
-def find_closing_set(e, plan, day, slots, max_depth=4, budget=20000):
+def find_closing_set(e, plan, day, slots, max_depth=None, budget=20000):
     dep_id = e["deployment_id"]
     dep = STATE["deployments"][dep_id]
     adv = STATE["advisories"][e["advisory_id"]]
@@ -943,11 +943,13 @@ def find_closing_set(e, plan, day, slots, max_depth=4, budget=20000):
                 return res
         return None
 
-    for start in starts:
-        counter[0] = budget
-        res = dfs({target: start}, max_depth - 1)
-        if res is not None:
-            return [mk(pk, v) for pk, v in res.items()]
+    depth_cap = max_depth if max_depth is not None else len(cur) + 2
+    for depth in range(1, depth_cap + 1):
+        for start in starts:
+            counter[0] = budget
+            res = dfs({target: start}, depth - 1)
+            if res is not None:
+                return [mk(pk, v) for pk, v in res.items()]
     return None
 
 
