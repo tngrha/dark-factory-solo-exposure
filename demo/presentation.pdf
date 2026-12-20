@@ -1,0 +1,151 @@
+%PDF-1.4
+1 0 obj
+<< /Length 402 >>
+stream
+0.04 0.06 0.13 rg 0 0 1280 720 re f
+BT /F1 52 Tf 0.56 0.83 1 rg 80 620 Td (Dark Factory Solo) Tj ET
+BT /F1 30 Tf 0.93 0.95 1 rg 80 540 Td (Track: Exposure - Stage 4 reached) Tj ET
+BT /F1 30 Tf 0.93 0.95 1 rg 80 482 Td (Three free-model agents. One Band room. $0 model spend.) Tj ET
+BT /F1 30 Tf 0.93 0.95 1 rg 80 424 Td (Coordinator / Builder / Reviewer - OpenCode - opencode/big-pickle \(free\)) Tj ET
+endstream
+endobj
+2 0 obj
+<< /Type /Page /Parent 18 0 R /MediaBox [0 0 1280 720] /Contents 1 0 R /Resources << /Font << /F1 17 0 R >> >> >>
+endobj
+3 0 obj
+<< /Length 588 >>
+stream
+0.04 0.06 0.13 rg 0 0 1280 720 re f
+BT /F1 52 Tf 0.56 0.83 1 rg 80 620 Td (Factory design) Tj ET
+BT /F1 30 Tf 0.93 0.95 1 rg 80 540 Td (Coordinator: spec -> numbered requirements ledger) Tj ET
+BT /F1 30 Tf 0.93 0.95 1 rg 80 482 Td (Builder: implements assigned rows only, commits) Tj ET
+BT /F1 30 Tf 0.93 0.95 1 rg 80 424 Td (Reviewer: independent RED/GREEN, never reads Builder tests) Tj ET
+BT /F1 30 Tf 0.93 0.95 1 rg 80 366 Td (Handoffs use literal @handles with complete task + spec) Tj ET
+BT /F1 30 Tf 0.93 0.95 1 rg 80 308 Td (One room, one repo, stages copy-forward in order) Tj ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 18 0 R /MediaBox [0 0 1280 720] /Contents 3 0 R /Resources << /Font << /F1 17 0 R >> >> >>
+endobj
+5 0 obj
+<< /Length 455 >>
+stream
+0.04 0.06 0.13 rg 0 0 1280 720 re f
+BT /F1 52 Tf 0.56 0.83 1 rg 80 620 Td (Setup) Tj ET
+BT /F1 30 Tf 0.93 0.95 1 rg 80 540 Td (Band Desktop 0.6.3, OpenCode 1.19.6) Tj ET
+BT /F1 30 Tf 0.93 0.95 1 rg 80 482 Td (Model: opencode/big-pickle - free tier, no paid login) Tj ET
+BT /F1 30 Tf 0.93 0.95 1 rg 80 424 Td (One Ubuntu VPS, Docker checks one at a time) Tj ET
+BT /F1 30 Tf 0.93 0.95 1 rg 80 366 Td (Standard-library-only service, no runtime network) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 18 0 R /MediaBox [0 0 1280 720] /Contents 5 0 R /Resources << /Font << /F1 17 0 R >> >> >>
+endobj
+7 0 obj
+<< /Length 560 >>
+stream
+0.04 0.06 0.13 rg 0 0 1280 720 re f
+BT /F1 52 Tf 0.56 0.83 1 rg 80 620 Td (What it built) Tj ET
+BT /F1 30 Tf 0.93 0.95 1 rg 80 540 Td (Stage 1: core Exposure service) Tj ET
+BT /F1 30 Tf 0.93 0.95 1 rg 80 482 Td (Stage 2: ecosystems, slots, yanks, freezes, dashboard) Tj ET
+BT /F1 30 Tf 0.93 0.95 1 rg 80 424 Td (Stage 3: requires, via, as_of, requirement-aware plans) Tj ET
+BT /F1 30 Tf 0.93 0.95 1 rg 80 366 Td (Stage 4: amendments, late scans, known views, accepted risk) Tj ET
+BT /F1 30 Tf 0.93 0.95 1 rg 80 308 Td (7 seat commits: da260cd -> e22d9d6) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 18 0 R /MediaBox [0 0 1280 720] /Contents 7 0 R /Resources << /Font << /F1 17 0 R >> >> >>
+endobj
+9 0 obj
+<< /Length 646 >>
+stream
+0.04 0.06 0.13 rg 0 0 1280 720 re f
+BT /F1 52 Tf 0.56 0.83 1 rg 80 620 Td (Bad results caught - twice) Tj ET
+BT /F1 30 Tf 0.93 0.95 1 rg 80 540 Td (Stage 1 RED 104/110: idempotent refusals returned 500, not 409/404;) Tj ET
+BT /F1 30 Tf 0.93 0.95 1 rg 80 496 Td (exposure-reset defect) Tj ET
+BT /F1 30 Tf 0.93 0.95 1 rg 80 438 Td (Stage 4 RED 94/95: import floor above highest recorded day - shipped) Tj ET
+BT /F1 30 Tf 0.93 0.95 1 rg 80 394 Td (checks passed it) Tj ET
+BT /F1 30 Tf 0.93 0.95 1 rg 80 336 Td (Fix e22d9d6 -> recheck GREEN 95/95) Tj ET
+BT /F1 30 Tf 0.93 0.95 1 rg 80 278 Td (A red verdict blocks progress until the fix lands.) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 18 0 R /MediaBox [0 0 1280 720] /Contents 9 0 R /Resources << /Font << /F1 17 0 R >> >> >>
+endobj
+11 0 obj
+<< /Length 499 >>
+stream
+0.04 0.06 0.13 rg 0 0 1280 720 re f
+BT /F1 52 Tf 0.56 0.83 1 rg 80 620 Td (Failure + recovery) Tj ET
+BT /F1 30 Tf 0.93 0.95 1 rg 80 540 Td (Builder turn died 19 Dec 22:47 WIB; room dormant ~9 hours) Tj ET
+BT /F1 30 Tf 0.93 0.95 1 rg 80 482 Td (Seat restarts could not re-deliver the pending message) Tj ET
+BT /F1 30 Tf 0.93 0.95 1 rg 80 424 Td (One human resume message 20 Dec 07:37 WIB - disclosed in room.json) Tj ET
+BT /F1 30 Tf 0.93 0.95 1 rg 80 366 Td (Stage 4 finished that same morning) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 18 0 R /MediaBox [0 0 1280 720] /Contents 11 0 R /Resources << /Font << /F1 17 0 R >> >> >>
+endobj
+13 0 obj
+<< /Length 468 >>
+stream
+0.04 0.06 0.13 rg 0 0 1280 720 re f
+BT /F1 52 Tf 0.56 0.83 1 rg 80 620 Td (Measured cost & time) Tj ET
+BT /F1 30 Tf 0.93 0.95 1 rg 80 540 Td (~3.5 active hours inside a ~12-hour window) Tj ET
+BT /F1 30 Tf 0.93 0.95 1 rg 80 482 Td (Model/API spend: $0) Tj ET
+BT /F1 30 Tf 0.93 0.95 1 rg 80 424 Td (usage.json records 0 sessions \(harness reads Claude Code/Codex only\);) Tj ET
+BT /F1 30 Tf 0.93 0.95 1 rg 80 380 Td (OpenCode usage reported manually in FACTORY.md) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 18 0 R /MediaBox [0 0 1280 720] /Contents 13 0 R /Resources << /Font << /F1 17 0 R >> >> >>
+endobj
+15 0 obj
+<< /Length 390 >>
+stream
+0.04 0.06 0.13 rg 0 0 1280 720 re f
+BT /F1 52 Tf 0.56 0.83 1 rg 80 620 Td (Close) Tj ET
+BT /F1 30 Tf 0.93 0.95 1 rg 80 540 Td (The ledger + independent review are why a free model reached Stage 4.) Tj ET
+BT /F1 30 Tf 0.93 0.95 1 rg 80 482 Td (Repository and demo video links are included with the submission.) Tj ET
+BT /F1 30 Tf 0.93 0.95 1 rg 80 424 Td (Dark Factory Solo - Exposure) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 18 0 R /MediaBox [0 0 1280 720] /Contents 15 0 R /Resources << /Font << /F1 17 0 R >> >> >>
+endobj
+17 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+18 0 obj
+<< /Type /Pages /Kids [2 0 R 4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R] /Count 8 >>
+endobj
+19 0 obj
+<< /Type /Catalog /Pages 18 0 R >>
+endobj
+xref
+0 20
+0000000000 65535 f 
+0000000009 00000 n 
+0000000462 00000 n 
+0000000591 00000 n 
+0000001230 00000 n 
+0000001359 00000 n 
+0000001865 00000 n 
+0000001994 00000 n 
+0000002605 00000 n 
+0000002734 00000 n 
+0000003431 00000 n 
+0000003561 00000 n 
+0000004112 00000 n 
+0000004243 00000 n 
+0000004763 00000 n 
+0000004894 00000 n 
+0000005336 00000 n 
+0000005467 00000 n 
+0000005543 00000 n 
+0000005647 00000 n 
+trailer
+<< /Size 20 /Root 19 0 R >>
+startxref
+5698
+%%EOF
