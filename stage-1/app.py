@@ -79,6 +79,11 @@ def fail(status, code, message=None):
     return status, {"error": {"code": code, "message": message or code}}
 
 
+def refusal(status, code, message=None):
+    status, payload = fail(status, code, message)
+    return status, payload, None
+
+
 def is_int(v):
     return isinstance(v, int) and not isinstance(v, bool)
 
@@ -387,13 +392,15 @@ def reconcile_exposures(trigger_day):
     for inst in insts:
         if inst.get("closed_day") is None:
             open_map[exposure_key(inst["deployment_id"], inst["advisory_id"])] = inst
-    # close ones no longer held
+    # close ones no longer held; keep continuing ones and track the running version
     for k, inst in list(open_map.items()):
-        if k not in current or current[k]["version"] != inst["version"] or current[k]["package"] != inst["package"]:
+        if k not in current:
             inst["closed_day"] = trigger_day
+        else:
+            inst["version"] = current[k]["version"]
     # open new ones
     for k, cur in current.items():
-        if k not in open_map or open_map[k]["version"] != cur["version"]:
+        if k not in open_map:
             adv = STATE["advisories"][k[1]]
             insts.append({
                 "deployment_id": k[0],
@@ -654,7 +661,7 @@ class Handler(Handler):  # noqa: F811
                 return stale[0], stale[1], None
             vers = STATE["releases"].setdefault(pkg, {})
             if body["version"] in vers:
-                return fail(409, "already_released")
+                return refusal(409, "already_released")
             resp = 201, {"release": {"package": pkg, "version": body["version"], "day": day}}
 
             def mutate():
@@ -715,7 +722,7 @@ class Handler(Handler):  # noqa: F811
             if stale:
                 return stale[0], stale[1], None
             if adv_id in STATE["advisories"]:
-                return fail(409, "already_exists")
+                return refusal(409, "already_exists")
             adv = {
                 "advisory_id": adv_id,
                 "package": pkg,
@@ -762,9 +769,9 @@ class Handler(Handler):  # noqa: F811
                 return stale[0], stale[1], None
             adv = STATE["advisories"].get(adv_id)
             if adv is None:
-                return fail(404, "not_found")
+                return refusal(404, "not_found")
             if adv.get("exploited_day") is not None:
-                return fail(409, "already_exploited")
+                return refusal(409, "already_exploited")
             resp = 200, {"advisory": advisory_view({**adv, "exploited_day": day})}
 
             def mutate():
@@ -824,10 +831,10 @@ class Handler(Handler):  # noqa: F811
                 return stale[0], stale[1], None
             dep = STATE["deployments"].get(dep_id)
             if dep is None:
-                return fail(404, "not_found")
+                return refusal(404, "not_found")
             for p in norm_packages:
                 if p["version"] not in STATE["releases"].get(p["package"], {}):
-                    return fail(409, "unknown_release")
+                    return refusal(409, "unknown_release")
             resp = 200, {"deployment": dep_summary({**dep, "packages": json_clone(norm_packages), "last_scan_day": day}, day)}
 
             def mutate():
@@ -883,7 +890,7 @@ class Handler(Handler):  # noqa: F811
                 return stale[0], stale[1], None
             dep = STATE["deployments"].get(dep_id)
             if dep is None:
-                return fail(404, "not_found")
+                return refusal(404, "not_found")
             preview = json_clone(dep)
             preview["changes"] = preview["changes"] + [change]
             resp = 200, {"deployment": dep_summary(preview, change["day"])}
@@ -950,9 +957,9 @@ class Handler(Handler):  # noqa: F811
             if stale:
                 return stale[0], stale[1], None
             if target["kind"] == "team" and target["team_id"] not in STATE["teams"]:
-                return fail(404, "not_found")
+                return refusal(404, "not_found")
             if token in STATE["token_held"]:
-                return fail(409, "token_taken")
+                return refusal(409, "token_taken")
             resp_body = {"token": {"day": day}}
             if target["kind"] == "team":
                 resp_body["token"]["team_id"] = target["team_id"]
@@ -1061,7 +1068,7 @@ class Handler(Handler):  # noqa: F811
             if stale:
                 return stale[0], stale[1], None
             if str(day) in STATE["plans"]:
-                return fail(409, "already_planned")
+                return refusal(409, "already_planned")
             exps = open_exposures()
             candidates = []
             for e in exps:
