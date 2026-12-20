@@ -1298,35 +1298,6 @@ class Handler(BaseHTTPRequestHandler):
                 return False
         return True
 
-    def recorded_floor(self, nd):
-        days = [nd.get("highest_day", 0)]
-        for dep in nd["deployments"].values():
-            for h in dep.get("scan_history") or []:
-                days.append(h["day"])
-            for ch in dep.get("changes") or []:
-                days.append(ch["day"])
-        for adv in nd["advisories"].values():
-            for k in ("published_day", "exploited_day", "amended_day", "withdrawn_day"):
-                if adv.get(k) is not None:
-                    days.append(adv[k])
-            for r in adv.get("revisions") or []:
-                days.append(r["day"])
-            for f in adv.get("exploited_flags") or []:
-                days.append(f["day"])
-        for p in nd["plans"].values():
-            days.append(p["day"])
-        for f in nd.get("freezes") or []:
-            days.extend([f["day"], f["from"], f["until"]])
-        for y in nd.get("yanks") or []:
-            days.append(y["day"])
-        for inst in nd.get("exposure_instances") or []:
-            days.append(inst["opened_day"])
-            if inst.get("closed_day") is not None:
-                days.append(inst["closed_day"])
-        for a in nd.get("acceptances") or []:
-            days.extend([a["day"], a["from"], a["until"]])
-        return max(days)
-
     def normalize_import(self, doc):
         if not self.valid_export(doc):
             return None
@@ -1411,8 +1382,8 @@ class Handler(BaseHTTPRequestHandler):
             nd["accept_order"] = [{"seq": s, "day": d} for s, d in events]
         nd["next_seq"] = max(nd.get("next_seq", 0), seq)
         if ver == 3:
-            floor = self.recorded_floor(nd)
-            nd["as_of_floor"] = max(nd.get("as_of_floor", 0), floor)
+            floor = nd["highest_day"]
+            nd["as_of_floor"] = min(nd.get("as_of_floor", 0), floor)
             nd["known_floor"] = floor
             nd["scan_floor"] = floor
         nd.setdefault("known_floor", 0)
